@@ -1,12 +1,12 @@
 # Adding outfits to outfit box
 
-### Brief intro
+### Intro
 This is a tutorial based around and regarding Mudskip's [outfit-rhh](https://github.com/mudskipper13/pokeemerald/tree/outfits-rhh) ie. Emerald Expansion.
-It is not complete as of yet, but right now it outlines the process for adding new outfits in the form of overworld sprites, which is arguably the meat of the project.
+It is not complete as of yet, but right now it outlines the process for adding new outfits in the form of overworld sprites, which is arguably the meat of the project. By the end of this tutorial, if followed correctly, you should have at least 1 fully functional outfit (all overworld anims) for both genders added to your outfit box, but nothing's to say you couldn't duplicate instructions and do many outfits in bulk. There are a few of the smaller details missing as of now, like trainer pics and such but they should be relatively easy to figure out until then.
 
 To start you will obviously need the respective gen 3 style sprite sheets which make up the main character, that is walking, running, fishing, surfing etc. You will also preferably want them for both genders, because the intitial set up is mirrored, but will eventually converge.
 
-This tutorial assumes that you do have all needed sprites in order to avoid error codes, but if not, you can always use base Brendan and May Sprites as placeholders and very easily swap out the .png at a later time
+This tutorial assumes that you have all needed sprites in order to avoid error codes, but if not and you still want to carry through with this tutorial, I do recommend you instead use the base `Brendan and May Sprites` as placeholders as after building all this framework you can very easily swap out the `.pngs` at a later time.
 
 > [!TIP]
 > I'm adding this after the fact. If you are using a different name for you sprites other than the generic one's I have chosen for this tutorial. Please do yourself a favour and run any long blocks of code through an editor which supports "find and replace". Anyway's cheers and I hope this helps!
