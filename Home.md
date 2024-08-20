@@ -158,30 +158,79 @@ Add this block:
 #define OBJ_EVENT_GFX_MAY3_DECORATING            261              
 ```
 > [!Important]
->Please note that while you are free to re-name `BRENDAN3` & `MAY3` anything you want, please keep this specific format:  OBJ_EVENT_GFX_NAME_NORMAL for each respective line. It requires a specific syntax, as may become apparent later.
->Also, I have previously modified this file unrelated to this tutorial, so please ensure that the numbers on the right (244 to 262) are aligned with your own numbers and ensure you leave the .`NUM_OBJ_EVENT_GFX` line last:
+>Please note that while you are free to re-name `BRENDAN3` & `MAY3` to anything you want, please keep this specific format:  `OBJ_EVENT_GFX_NAME_NORMAL` for each respective line. It requires a specific syntax, as may become apparent later.
+>Also, I have previously modified this file unrelated to this tutorial, so please ensure that the numbers on the right (`244` to `262`) are aligned with your own numbers and ensure you leave the: `NUM_OBJ_EVENT_GFX` line last.
 
-
-                      
-              
-adjust the numbers accordingly.
-if you are adding a custom palette also add
-#define OBJ_EVENT_PAL_TAG_MAY3                    0x1125
-just above 
+## Step 4.5:
+Once again if you are not using a custom palette, you can safely skip this. If you are using a custom palette, just above:
+```C
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1126
-updating the numbers at the end to correspond with placement
+```
+Add:
+```C
+#define OBJ_EVENT_PAL_TAG_OUTFIT3                 0x1125
+```
+Or:
+```C
+#define OBJ_EVENT_PAL_TAG_BRENDAN3                0x1125
+#define OBJ_EVENT_PAL_TAG_MAY3                    0x1126
+```
+Depending on your use case. Adjust the numbers accordingly to your project.
 
-next in 
-src\data\object_events\object_event_graphics_info_pointers.h
-add this 
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3;
-and this
-[OBJ_EVENT_GFX_MAY3_NORMAL] =              &gObjectEventGraphicsInfo_May3,
-where OBJ_EVENT_GFX_MAY3_NORMAL matches the one you created in event_objects.h
+## Step 5:
+Next in `src\data\object_events\object_event_graphics_info_pointers.h` add these 2 blocks:
+```C
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3Normal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3MachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3AcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3Surfing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3Underwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3Fishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3Watering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3FieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Brendan3Decorating;
 
-next go to 
-src > event_object_movement.c
-and add     
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Normal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3MachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3AcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Surfing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Underwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Fishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Watering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3FieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Decorating;
+```
+Somewhere near the top below Brendan (Doesn't matter too much).
+And then in:
+```C
+const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX]
+```
+Add:
+```C
+    [OBJ_EVENT_GFX_BRENDAN3_NORMAL] =           &gObjectEventGraphicsInfo_Brendan3Normal,
+    [OBJ_EVENT_GFX_BRENDAN3_MACH_BIKE] =        &gObjectEventGraphicsInfo_Brendan3MachBike,
+    [OBJ_EVENT_GFX_BRENDAN3_ACRO_BIKE] =        &gObjectEventGraphicsInfo_Brendan3AcroBike,
+    [OBJ_EVENT_GFX_BRENDAN3_SURFING] =          &gObjectEventGraphicsInfo_Brendan3Surfing,
+    [OBJ_EVENT_GFX_BRENDAN3_UNDERWATER] =       &gObjectEventGraphicsInfo_Brendan3Underwater,
+    [OBJ_EVENT_GFX_BRENDAN3_FISHING] =          &gObjectEventGraphicsInfo_Brendan3Fishing,
+    [OBJ_EVENT_GFX_BRENDAN3_WATERING] =         &gObjectEventGraphicsInfo_Brendan3Watering,
+    [OBJ_EVENT_GFX_BRENDAN3_FIELD_MOVE] =       &gObjectEventGraphicsInfo_Brendan3FieldMove,
+    [OBJ_EVENT_GFX_BRENDAN3_DECORATING] =       &gObjectEventGraphicsInfo_Brendan3Decorating,
+
+    [OBJ_EVENT_GFX_MAY3_NORMAL] =               &gObjectEventGraphicsInfo_May3Normal,
+    [OBJ_EVENT_GFX_MAY3_MACH_BIKE] =            &gObjectEventGraphicsInfo_May3MachBike,
+    [OBJ_EVENT_GFX_MAY3_ACRO_BIKE] =            &gObjectEventGraphicsInfo_May3AcroBike,
+    [OBJ_EVENT_GFX_MAY3_SURFING] =              &gObjectEventGraphicsInfo_May3Surfing,
+    [OBJ_EVENT_GFX_MAY3_UNDERWATER] =           &gObjectEventGraphicsInfo_May3Underwater,
+    [OBJ_EVENT_GFX_MAY3_FISHING] =              &gObjectEventGraphicsInfo_May3Fishing,
+    [OBJ_EVENT_GFX_MAY3_WATERING] =             &gObjectEventGraphicsInfo_May3Watering,
+    [OBJ_EVENT_GFX_MAY3_FIELD_MOVE] =           &gObjectEventGraphicsInfo_May3FieldMove,
+    [OBJ_EVENT_GFX_MAY3_DECORATING] =           &gObjectEventGraphicsInfo_May3Decorating,
+```
+Same thing, somewhere near the top below Brendan, doesn't really matter too much though.
+
+## Step 6:
+Next go to `src > event_object_movement.c` and add:     
 {gObjectEventPal_May3,                  OBJ_EVENT_PAL_TAG_MAY3},
 
 once again that was a deviation for a custom palette, now we are back on track once again
