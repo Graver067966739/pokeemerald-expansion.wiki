@@ -120,12 +120,12 @@ Again, if your sprites are using an existing palette, you can skip this step, bu
 const u16 gObjectEventPal_Brendan3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
 const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/may3.gbapal");
 ```
+Note: If your Male/Female outfits share a palette (which they probably should if possible), then you only need this line once, possibly with a more neutral name:
+<details> 
+    <summary>Example:</summary> 
+     const u16 gObjectEventPal_outfit3[] = INCBIN_U16("graphics/object_events/palettes/outfit3.gbapal");
+</details> 
 
-
-and if you are using a custom palette, add this below it:
-const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan.gbapal"); 
-(note I am cheating here and just using brendans palette, but this will obviously be a reference to your custom palette)
-I like to run a make command here to autobuild the files
 
 next head over to
 include > constants > event_objects.h
