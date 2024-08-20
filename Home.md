@@ -805,12 +805,12 @@ So as for explanation, the first table in this file is commented explaining itse
 ```
 corresponds to that, with `BRENDAN3` & `MAY3` being the only syntax we could change from the tags we defined in `include/constants/event_objects.h`.
 
-And that's pretty much it.
+And that's pretty much it as far as adding the outfits.
 
 As a last small tip, if you for some reason decided only to add some of the sprites without using the base player ones as dummies; In this same file you can define tags as other tags in order to borrow from them until you do add the rest. But as I said it's way less tedious to them in bulk as I hope you can see, going back and having to add a missed table for a certain sprite would suck.
 ex: 
 ```C
     #define OBJ_EVENT_GFX_MAY3_ACRO_BIKE     OBJ_EVENT_GFX_MAY_ACRO_BIKE
 ```
-Anyway, that's about it. If there's something I missed, any errors, or you find a more efficient way to do this, please let me know, and I will try to improve it. I am usually around the RHH channel as Graver. 
+If there's something I missed, any errors, or you find a more efficient way to do this, please let me know, and I will try to improve it. I am usually around the RHH channel as Graver. 
 I am also still learning myself so I claim no authority 👍     
