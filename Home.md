@@ -97,6 +97,7 @@ Next go into `src/data/object_events/object_event_graphics.h` and add these line
 const u32 gObjectEventPic_Brendan3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/walking.4bpp", "graphics/object_events/pics/people/brendan3/running.4bpp");
 const u32 gObjectEventPic_Brendan3FieldMove[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/field_move.4bpp");
 const u32 gObjectEventPic_Brendan3Surfing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/surfing.4bpp");
+const u32 gObjectEventPic_Brendan3Underwater[] = INCBIN_U32("graphics/object_events/pics/people/brendan/underwater.4bpp");
 const u32 gObjectEventPic_Brendan3MachBike[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/mach_bike.4bpp");
 const u32 gObjectEventPic_Brendan3AcroBike[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/acro_bike.4bpp");
 const u32 gObjectEventPic_Brendan3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/fishing.4bpp");
@@ -109,6 +110,7 @@ And then add these lines below May:
 const u32 gObjectEventPic_May3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may3/walking.4bpp", "graphics/object_events/pics/people/may3/running.4bpp");
 const u32 gObjectEventPic_May3FieldMove[] = INCBIN_U32("graphics/object_events/pics/people/may3/field_move.4bpp");
 const u32 gObjectEventPic_May3Surfing[] = INCBIN_U32("graphics/object_events/pics/people/may3/surfing.4bpp");
+const u32 gObjectEventPic_May3Underwater[] = INCBIN_U32("graphics/object_events/pics/people/brendan/underwater.4bpp");
 const u32 gObjectEventPic_May3MachBike[] = INCBIN_U32("graphics/object_events/pics/people/may3/mach_bike.4bpp");
 const u32 gObjectEventPic_May3AcroBike[] = INCBIN_U32("graphics/object_events/pics/people/may3/acro_bike.4bpp");
 const u32 gObjectEventPic_May3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/may3/fishing.4bpp");
@@ -229,14 +231,25 @@ Add:
 ```
 Same thing, somewhere near the top below Brendan, doesn't really matter too much though.
 
+## Step 5.5:
+Another step for custom palettes. If you don't need you can skip :)
+Next go to `src > event_object_movement.c` and in:
+```C
+static const struct SpritePalette sObjectEventSpritePalettes[]
+```
+Add either:
+```C
+{gObjectEventPal_Outfit3,                  OBJ_EVENT_PAL_TAG_OUTFIT3},
+```
+Or:
+```C
+{gObjectEventPal_Brendan3,                 OBJ_EVENT_PAL_TAG_BRENDAN3},
+{gObjectEventPal_May3,                     OBJ_EVENT_PAL_TAG_MAY3},
+```
+Now we are back on track once again.
+
 ## Step 6:
-Next go to `src > event_object_movement.c` and add:     
-{gObjectEventPal_May3,                  OBJ_EVENT_PAL_TAG_MAY3},
-
-once again that was a deviation for a custom palette, now we are back on track once again
-
-next go into src > data > object_events >  object_event_pic_tables.h
-and add
+Next go into `src/data/object_events/object_event_pic_tables.h` and add:
 static const struct SpriteFrameImage sPicTable_May3[] = {
     overworld_ascending_frames(gObjectEventPic_May3NormalRunning, 2, 4),
 };
