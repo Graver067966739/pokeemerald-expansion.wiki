@@ -8,6 +8,9 @@ To start you will obviously need the respective gen 3 style sprite sheets which 
 
 This tutorial assumes that you do have all needed sprites in order to avoid error codes, but if not, you can always use base Brendan and May Sprites as placeholders and very easily swap out the .png at a later time
 
+> [!TIP]
+> I'm adding this after the fact. If you are using a different name for you sprites other than the generic one's I have chosen for this tutorial. Please do yourself a favour and run any long blocks of code through an editor which supports "find and replace". Anyway's cheers and I hope this helps!
+
 So without further ado, let's begin.
 
 
