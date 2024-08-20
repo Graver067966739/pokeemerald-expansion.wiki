@@ -303,6 +303,18 @@ static const struct SpriteFrameImage sPicTable_Brendan3Watering[] = {
     overworld_frame(gObjectEventPic_Brendan3Watering, 4, 4, 5),
 };
 
+static const struct SpriteFrameImage sPicTable_Brendan3Decorating[] = {
+    obj_frame_tiles(gObjectEventPic_Brendan3Decorating),
+};
+
+static const struct SpriteFrameImage sPicTable_Brendan3FieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_Brendan3FieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Brendan3Fishing[] = {
+    overworld_ascending_frames(gObjectEventPic_Brendan3Fishing, 4, 4),
+};
+
 
 //May3
 static const struct SpriteFrameImage sPicTable_May3Normal[] = {
