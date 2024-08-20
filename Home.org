@@ -1,20 +1,29 @@
-Welcome to the pokeemerald-expansion wiki!
+* Adding outfits to outfit box
 
-To start you will obviously need a sprite sheet in gen 3 format that covers all the player animations and a .pal file to go with it
-Go into graphics > object_events > pics > and create a new folder to hold the new outfit. For my tutorial I am going to call it may3, but obv name it per your use.
+This is a tutorial based around and regarding Mudskip's [[https://github.com/mudskipper13/pokeemerald/tree/outfits-rhh][outfits-rhh]] ie. Emerald Expansion.
+It is not complete as of yet, but right now it outlines the process for adding new outfits in the form of overworld sprites, which is arguably the meat of the project.
+
+To start you will obviously need in gen 3 format all the respective sprite sheets which make up the main character, that is walking, running, fishing, surfing etc.
+In this tutorial I will only be adding the walking and running for sake of brevity, but in the name of efficiency, I would highly suggest you go about adding all your sprite sheets and animations in bulk, as there are many steps to this tutorial.
+  that covers all the player animations and a .pal file to go with it
+Go into graphics/object_events/pics and create a new folder to hold the new outfit. 
+For my tutorial I am going to call it may3, but obv name it per your use.
 Following the format of the brendan or may folder, drag in all the needed .png files ie. walking, running, fishing etc.
-Next, if your sprite is using an existing palette, you can skip this step, otherwise now go to graphics > object_events > palettes and drag your .pal file into here. I am going to name it may3 as well, for ease of readabilty later, but you can obviously name it what you need
+Next, if your sprite is using an existing palette, you can skip this step, otherwise now go to graphics/object_events/palettes and drag your .pal file into here. I am going to name it may3 as well, for ease of readabilty later, but you can obviously name it what you need
 
 now go into spritesheet_rules.mk and add one corresponding to each sheet you added in the folders
+```
 $(OBJEVENTGFXDIR)/people/may3/walking.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
 $(OBJEVENTGFXDIR)/people/may3/running.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
-
+```
 ok with that all done, now we get into the coding side
 next go into src > data > object_events > object_event_graphics.h and underneath brendan or may add:
+```C
 const u32 gObjectEventPic_May3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may3/walking.4bpp", "graphics/object_events/pics/people/may3/running.4bpp");
+```
 and if you are using a custom palette, add this below it:
 const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan.gbapal"); 
 (note I am cheating here and just using brendans palette, but this will obviously be a reference to your custom palette)
@@ -23,7 +32,9 @@ I like to run a make command here to autobuild the files
 next head over to
 include > constants > event_objects.h
 and add this:
+```
 #define OBJ_EVENT_GFX_MAY3_NORMAL                238
+```
 just above
 #define NUM_OBJ_EVENT_GFX                        239
 please note that while you are free to name MAY3 anything you want, please keep this specific format:  OBJ_EVENT_GFX_MAY3_NORMAL. It requires a scepecif syntax, as may become apparent later                
