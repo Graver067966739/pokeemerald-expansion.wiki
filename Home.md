@@ -158,13 +158,12 @@ Add this block:
 #define OBJ_EVENT_GFX_MAY3_DECORATING            261              
 ```
 > [!Important]
->Ensure for the above lines that you copy the exact case & syntax. There is some later code which needs it to be able to be correctly read.
->You can however still change the in between names: `MAY3` & `BRENDAN3` to whatever names you are using, JUST KEEP IT ALL CAPS THOUGH.
+>Please note that while you are free to re-name `BRENDAN3` & `MAY3` anything you want, please keep this specific format:  OBJ_EVENT_GFX_NAME_NORMAL for each respective line. It requires a specific syntax, as may become apparent later.
 >Also, I have previously modified this file unrelated to this tutorial, so please ensure that the numbers on the right (244 to 262) are aligned with your own numbers and ensure you leave the .`NUM_OBJ_EVENT_GFX` line last:
 
 
                       
-please note that while you are free to name MAY3 anything you want, please keep this specific format:  OBJ_EVENT_GFX_MAY3_NORMAL. It requires a scepecif syntax, as may become apparent later                
+              
 adjust the numbers accordingly.
 if you are adding a custom palette also add
 #define OBJ_EVENT_PAL_TAG_MAY3                    0x1125
