@@ -28,7 +28,7 @@ If your Male/Female sprites share a palette, drag your `outfit3.pal` here. If th
 
 ### Step 2:
 
-Next go into spritesheet_rules.mk and add these lines below Brendan:
+Next go into `spritesheet_rules.mk` and add these lines below Brendan:
 ```C
 $(OBJEVENTGFXDIR)/people/brendan3/walking.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
@@ -164,7 +164,7 @@ Add this block:
 >Also, I have previously modified this file unrelated to this tutorial, so please ensure that the numbers on the right (`244` to `262`) are aligned with your own numbers and ensure you leave the: `NUM_OBJ_EVENT_GFX` line last.
 
 ## Step 4.5:
-Once again if you are not using a custom palette, you can safely skip this. If you are using a custom palette, just above:
+Once again if you are not using a custom palette, you can safely skip this. If you are using a custom palette, in the same file, `include/constants/event_objects.h` just above:
 ```C
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1126
 ```
@@ -233,7 +233,7 @@ Same thing, somewhere near the top below Brendan, doesn't really matter too much
 
 ## Step 5.5:
 Another step for custom palettes. If you don't need you can skip :)
-Next go to `src > event_object_movement.c` and in:
+Next go to `src/event_object_movement.c` and in:
 ```C
 static const struct SpritePalette sObjectEventSpritePalettes[]
 ```
@@ -382,8 +382,7 @@ static const struct SpriteFrameImage sPicTable_May3Fishing[] = {
 ```
 
 ## Step 7:
-Now go to src > data > object_events >  object_event_graphics_info.h
-and add this table
+Now go to `src/data/object_events/object_event_graphics_info.h` and add this table:
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3 = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_MAY3,
