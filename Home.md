@@ -1,14 +1,24 @@
-* Adding outfits to outfit box
+# Adding outfits to outfit box
 
+### Brief intro
 This is a tutorial based around and regarding Mudskip's [[https://github.com/mudskipper13/pokeemerald/tree/outfits-rhh][outfits-rhh]] ie. Emerald Expansion.
 It is not complete as of yet, but right now it outlines the process for adding new outfits in the form of overworld sprites, which is arguably the meat of the project.
 
-To start you will obviously need in gen 3 format all the respective sprite sheets which make up the main character, that is walking, running, fishing, surfing etc.
-In this tutorial I will only be adding the walking and running for sake of brevity, but in the name of efficiency, I would highly suggest you go about adding all your sprite sheets and animations in bulk, as there are many steps to this tutorial.
-  that covers all the player animations and a .pal file to go with it
-Go into graphics/object_events/pics and create a new folder to hold the new outfit. 
-For my tutorial I am going to call it may3, but obv name it per your use.
-Following the format of the brendan or may folder, drag in all the needed .png files ie. walking, running, fishing etc.
+To start you will obviously need all the respective sprite sheets which make up the main character, that is walking, running, fishing, surfing etc. in gen 3 format.
+
+In this tutorial for sake of brevity, I will only be adding the walking and running sprites of a single gender, but in the name of efficiency, I would recommend you go about adding all your sprite sheets and animations in bulk for both genders per outfit.
+
+So without further ado, let's begin.
+
+
+## Adding the graphics
+### Step 1:
+
+Go into `graphics/object_events/pics` and create a new folder. 
+For this tutorial I am going to name the folder `"may3"`. 
+>You can obviously name it what you want, but just make sure you are carefully following the naming conventions and converting it to whatever you have named it.
+
+In your new folder, drag or paste in all the needed .png files ie. walking, running, fishing etc.
 Next, if your sprite is using an existing palette, you can skip this step, otherwise now go to graphics/object_events/palettes and drag your .pal file into here. I am going to name it may3 as well, for ease of readabilty later, but you can obviously name it what you need
 
 now go into spritesheet_rules.mk and add one corresponding to each sheet you added in the folders
