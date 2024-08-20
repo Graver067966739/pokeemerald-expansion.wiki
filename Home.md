@@ -10,6 +10,7 @@ This tutorial assumes that you do have all needed sprites in order to avoid erro
 
 > [!TIP]
 > I'm adding this after the fact. If you are using a different name for you sprites other than the generic one's I have chosen for this tutorial. Please do yourself a favour and run any long blocks of code through an editor which supports "find and replace". Anyway's cheers and I hope this helps!
+-ps I'm still working out the kinks in this tutorial, please ensure you back up your game before attempting
 
 So without further ado, let's begin.
 
