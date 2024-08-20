@@ -750,46 +750,63 @@ Ok that's enough of me pretending to know what I'm talking about. Now we are goi
 
 ## Outfits
 ###Step 8:
-Inside of `include\constants\outfits.h`
-add #define OUTFIT_MAY3 4
-right above #define OUTFIT_COUNT 5
-note the numbers on the end of both should be updated accordingly
-and then where you see 
+Inside of `include\constants\outfits.h`, just above 
+```C
+#define OUTFIT_COUNT 5
+```
+Add:
+```C
+#define OUTFIT_3 4
+```
+>Note: I previously added an outfit so your numbers might be different. Ensure they are properly ascending in your file.
+And next, where you see:
+```C 
 OUTFIT_END   
-change it to match the last outfit
-#define OUTFIT_END   OUTFIT_MAY3 
+```
+Change the outfit on the end to the one you just added so it's:
+```C
+#define OUTFIT_END   OUTFIT_3
+```
 
-Now, in outfit_tables.h, add this:
-static const u8 sText_OutfitName_May3[] = _("May the 3rd");
-static const u8 sText_OutfitDesc_May3[] = _(
-    "A basic,\nMay outfit.");
-this is where you add a name for your outfit and a description
-now go down and add this 
-        [OUTFIT_MAY3] = {
+###Step 9:
+Now, in `src\data\outfit_tables.h`, at the top, we define the name and description of our outfit:
+```C
+static const u8 sText_OutfitName_3[] = _("Tedious Attire");
+static const u8 sText_OutfitDesc_3[] = _(
+    "An outfit that stresses\nyou out just by\nlooking at it.");
+```
+
+Now go down and add this under the other tables:
+```C
+        [OUTFIT_3] = {
         .isHidden = FALSE,
         .prices = { 200, 500 },
         #if MODERN == 1
         .name = COMPOUND_STRING("May3"),
         .desc = COMPOUND_STRING("A basic,\nMay outfit."),
         #else
-        .name = sText_OutfitName_May3,
-        .desc = sText_OutfitDesc_May3,
+        .name = sText_OutfitName_3,
+        .desc = sText_OutfitDesc_3,
         #endif
-        .trainerPics = TRAINER_ID(RUBY_SAPPHIRE_BRENDAN, RUBY_SAPPHIRE_MAY),
-        .avatarGfxIds = AVATAR_GFX_ID(OUTFIT_RS_BRENDAN, MAY3),
-        .animGfxIds = ANIM_GFX_ID(BRENDAN, MAY),
-        .iconsRM = REGION_MAP_GFX(RSBrendan, RSMay),
-        .iconsFP = sFrontierPassPlayerIcons_RSBrendanMay_Gfx,
+        .trainerPics = TRAINER_ID(BRENDAN, MAY),
+        .avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3),
+        .animGfxIds = ANIM_GFX_ID(BRENDAN3, MAY3),
+        .iconsRM = REGION_MAP_GFX(Brendan, May),
+        .iconsFP = sFrontierPassPlayerIcons_BrendanMay_Gfx,
     },
-.name and .desc will correspond with the 2 you just defined above
-inside .avatarGfxids in AVATAR_GFX_ID the brackets correspond to (Male,Female) respectively
-As you can see, I've put MAY3 in the second bracket space. This actually corresponds to OBJ_EVENT_GFX_MAY3_NORMAL which we created earlier in event_objects.h and the  AVATAR_GFX_ID function handles converting MAY3 back into each corresponding string    
+```
+So as for explanation, the first table in this file is commented explaining itself. The only thing I will note is do you remember that purple "Important" tab I put at the end of Step 4? Well:
+```C
+.avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3),
+```
+corresponds to that, with `BRENDAN3` & `MAY3` being the only syntax we could change from the tags we defined in `include/constants/event_objects.h`.
 
-Note: If you decided not to create all GFX tags at once, you can optionally temporarily create a define like so:
-    #define OBJ_EVENT_GFX_MAY3_ACRO_BIKE     OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE
-    #define OBJ_EVENT_GFX_MAY3_SURFING       OBJ_EVENT_GFX_BRENDAN_SURFING
-    #define OBJ_EVENT_GFX_MAY3_UNDERWATER    OBJ_EVENT_GFX_BRENDAN_UNDERWATER
-    #define OBJ_EVENT_GFX_MAY3_FIELD_MOVE    OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE
-    #define OBJ_EVENT_GFX_MAY3_FISHING       OBJ_EVENT_GFX_BRENDAN_FISHING
-    #define OBJ_EVENT_GFX_MAY3_WATERING      OBJ_EVENT_GFX_BRENDAN_WATERING 
-which will give define any states you are missing as the default sprite.       
+And that's pretty much it.
+
+As a last small tip, if you for some reason decided only to add some of the sprites without using the base player ones as dummies; In this same file you can define tags as other tags in order to borrow from them until you do add the rest. But as I said it's way less tedious to them in bulk as I hope you can see, going back and having to add a missed table for a certain sprite would suck.
+ex: 
+```C
+    #define OBJ_EVENT_GFX_MAY3_ACRO_BIKE     OBJ_EVENT_GFX_MAY_ACRO_BIKE
+```
+Anyway, that's about it. If there's something I missed, any errors, or you find a more efficient way to do this, please let me know, and I will try to improve it. I am usually around the RHH channel as Graver. 
+I am also still learning myself so I claim no authority 👍     
