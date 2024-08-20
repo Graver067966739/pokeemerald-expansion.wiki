@@ -753,7 +753,7 @@ Now onto the values, I haven't explored the depths of them yet, but I will share
 Ok that's enough of me pretending to know what I'm talking about. Now we are going to hook this info up to the outfits.
 
 ## Outfits
-###Step 8:
+### Step 8:
 Inside of `include\constants\outfits.h`, just above 
 ```C
 #define OUTFIT_COUNT 5
@@ -772,7 +772,7 @@ Change the outfit on the end to the one you just added so it's:
 #define OUTFIT_END   OUTFIT_3
 ```
 
-###Step 9:
+### Step 9:
 Now, in `src\data\outfit_tables.h`, at the top, we define the name and description of our outfit:
 ```C
 static const u8 sText_OutfitName_3[] = _("Tedious Attire");
