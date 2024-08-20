@@ -4,9 +4,9 @@
 This is a tutorial based around and regarding Mudskip's [[https://github.com/mudskipper13/pokeemerald/tree/outfits-rhh][outfits-rhh]] ie. Emerald Expansion.
 It is not complete as of yet, but right now it outlines the process for adding new outfits in the form of overworld sprites, which is arguably the meat of the project.
 
-To start you will obviously need all the respective sprite sheets which make up the main character, that is walking, running, fishing, surfing etc. in gen 3 format.
+To start you will obviously need the respective gen 3 style sprite sheets which make up the main character, that is walking, running, fishing, surfing etc. You will also preferably want them for both genders, because the intitial set up is mirrored, but will eventually converge.
 
-In this tutorial for sake of brevity, I will only be adding the walking and running sprites of a single gender, but in the name of efficiency, I would recommend you go about adding all your sprite sheets and animations in bulk for both genders per outfit.
+This tutorial assumes that you do have all needed sprites in order to avoid error codes, but if not, you can always use base Brendan and May Sprites as placeholders and very easily swap out the .png at a later time
 
 So without further ado, let's begin.
 
@@ -14,26 +14,114 @@ So without further ado, let's begin.
 ## Adding the graphics
 ### Step 1:
 
-Go into `graphics/object_events/pics` and create a new folder. 
-For this tutorial I am going to name the folder `"may3"`. 
->You can obviously name it what you want, but just make sure you are carefully following the naming conventions and converting it to whatever you have named it.
+Go into `graphics/object_events/pics` and create 2 new folders. 
+For this tutorial I am going to name the folders 'brendan3` & `"may3"`, but you can obviously name them what you want. These folders will contain 1 outfit for Brendan and 1 for May respectively.
 
-In your new folder, drag or paste in all the needed .png files ie. walking, running, fishing etc.
-Next, if your sprite is using an existing palette, you can skip this step, otherwise now go to graphics/object_events/palettes and drag your .pal file into here. I am going to name it may3 as well, for ease of readabilty later, but you can obviously name it what you need
 
-now go into spritesheet_rules.mk and add one corresponding to each sheet you added in the folders
+In your new folders, drag or paste in all the needed .png files ie. walking, running, fishing etc. to make up each character.
+
+### Step 1.5:
+
+If your sprites are using an existing palette, you can skip this step, otherwise go to `graphics/object_events/palettes` and drag your `.pal` files into here. I am going to name them 'brendan3.pal` & `may3.pal`, again name them what you want.
+
+### Step 2:
+
+Next go into spritesheet_rules.mk and add these lines below Brendan:
+```C
+$(OBJEVENTGFXDIR)/people/brendan3/walking.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/running.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/field_move.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/surfing.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/mach_bike.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/acro_bike.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/fishing.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/watering.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/brendan3/underwater.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
 ```
+
+And then add these lines below May:
+```C
 $(OBJEVENTGFXDIR)/people/may3/walking.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
 $(OBJEVENTGFXDIR)/people/may3/running.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/field_move.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/surfing.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/mach_bike.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/acro_bike.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/fishing.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/watering.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/underwater.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
 ```
-ok with that all done, now we get into the coding side
-next go into src > data > object_events > object_event_graphics.h and underneath brendan or may add:
+
+ok now to the next step
+
+## Hooking up the graphics
+### Step 3:
+Next go into `src/data/object_events/object_event_graphics.h` and add these lines under Brendan:
+```C
+const u32 gObjectEventPic_Brendan3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/walking.4bpp", "graphics/object_events/pics/people/brendan3/running.4bpp");
+const u32 gObjectEventPic_Brendan3FieldMove[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/field_move.4bpp");
+const u32 gObjectEventPic_Brendan3Surfing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/surfing.4bpp");
+const u32 gObjectEventPic_Brendan3MachBike[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/mach_bike.4bpp");
+const u32 gObjectEventPic_Brendan3AcroBike[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/acro_bike.4bpp");
+const u32 gObjectEventPic_Brendan3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/fishing.4bpp");
+const u32 gObjectEventPic_Brendan3Watering[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/watering.4bpp");
+const u32 gObjectEventPic_Brendan3Decorating[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/decorating.4bpp");
+const u16 gObjectEventPal_Brendan3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
+```
+And then add these lines below May:
 ```C
 const u32 gObjectEventPic_May3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may3/walking.4bpp", "graphics/object_events/pics/people/may3/running.4bpp");
+const u32 gObjectEventPic_May3FieldMove[] = INCBIN_U32("graphics/object_events/pics/people/may3/field_move.4bpp");
+const u32 gObjectEventPic_May3Surfing[] = INCBIN_U32("graphics/object_events/pics/people/may3/surfing.4bpp");
+const u32 gObjectEventPic_May3MachBike[] = INCBIN_U32("graphics/object_events/pics/people/may3/mach_bike.4bpp");
+const u32 gObjectEventPic_May3AcroBike[] = INCBIN_U32("graphics/object_events/pics/people/may3/acro_bike.4bpp");
+const u32 gObjectEventPic_May3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/may3/fishing.4bpp");
+const u32 gObjectEventPic_May3Watering[] = INCBIN_U32("graphics/object_events/pics/people/may3/watering.4bpp");
+const u32 gObjectEventPic_May3Decorating[] = INCBIN_U32("graphics/object_events/pics/people/may3/decorating.4bpp");
+const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
 ```
+## Step 3.5:
+Again, if your sprites are using an existing palette, you can skip this step, but if not, add these lines somewhere below the ones you just added:
+```C
+const u16 gObjectEventPal_Brendan3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
+const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/may3.gbapal");
+```
+
+
 and if you are using a custom palette, add this below it:
 const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan.gbapal"); 
 (note I am cheating here and just using brendans palette, but this will obviously be a reference to your custom palette)
