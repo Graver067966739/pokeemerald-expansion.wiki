@@ -1,7 +1,7 @@
 # Adding outfits to outfit box
 
 ### Brief intro
-This is a tutorial based around and regarding Mudskip's [[https://github.com/mudskipper13/pokeemerald/tree/outfits-rhh][outfits-rhh]] ie. Emerald Expansion.
+This is a tutorial based around and regarding Mudskip's [outfit-rhh](https://github.com/mudskipper13/pokeemerald/tree/outfits-rhh) ie. Emerald Expansion.
 It is not complete as of yet, but right now it outlines the process for adding new outfits in the form of overworld sprites, which is arguably the meat of the project.
 
 To start you will obviously need the respective gen 3 style sprite sheets which make up the main character, that is walking, running, fishing, surfing etc. You will also preferably want them for both genders, because the intitial set up is mirrored, but will eventually converge.
@@ -15,14 +15,16 @@ So without further ado, let's begin.
 ### Step 1:
 
 Go into `graphics/object_events/pics` and create 2 new folders. 
-For this tutorial I am going to name the folders 'brendan3` & `"may3"`, but you can obviously name them what you want. These folders will contain 1 outfit for Brendan and 1 for May respectively.
+For this tutorial I am going to name the folders 'brendan3` and `may3`, but you can obviously name them what you want. These folders will contain 1 outfit for Brendan and 1 for May respectively.
 
 
 In your new folders, drag or paste in all the needed .png files ie. walking, running, fishing etc. to make up each character.
 
 ### Step 1.5:
 
-If your sprites are using an existing palette, you can skip this step, otherwise go to `graphics/object_events/palettes` and drag your `.pal` files into here. I am going to name them 'brendan3.pal` & `may3.pal`, again name them what you want.
+If your sprites are using an existing palette, you can skip this step, otherwise go to the `graphics/object_events/palettes` folder.
+If your Male/Female sprites share a palette, drag your `outfit3.pal` here. If they don't share a palette, drag in your respective 
+'brendan3.pal` and `may3.pal`. Again name them what you want.
 
 ### Step 2:
 
@@ -115,16 +117,18 @@ const u32 gObjectEventPic_May3Decorating[] = INCBIN_U32("graphics/object_events/
 const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
 ```
 ## Step 3.5:
-Again, if your sprites are using an existing palette, you can skip this step, but if not, add these lines somewhere below the ones you just added:
+Again, if your sprites are using an existing palette, you can skip this step, but if not then below the lines you just added, add one of these options:
+
+If your Male/Female outfits share a palette (which they probably should if possible), then add this line:
+```C
+const u16 gObjectEventPal_outfit3[] = INCBIN_U16("graphics/object_events/palettes/outfit3.gbapal");
+ ```
+If your sprites have their own respective palettes, add these lines:
 ```C
 const u16 gObjectEventPal_Brendan3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
 const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/may3.gbapal");
 ```
-Note: If your Male/Female outfits share a palette (which they probably should if possible), then you only need this line once, possibly with a more neutral name:
-<details> 
-    <summary>Example:</summary> 
-     const u16 gObjectEventPal_outfit3[] = INCBIN_U16("graphics/object_events/palettes/outfit3.gbapal");
-</details> 
+
 
 
 next head over to
