@@ -1,0 +1,125 @@
+Welcome to the pokeemerald-expansion wiki!
+
+To start you will obviously need a sprite sheet in gen 3 format that covers all the player animations and a .pal file to go with it
+Go into graphics > object_events > pics > and create a new folder to hold the new outfit. For my tutorial I am going to call it may3, but obv name it per your use.
+Following the format of the brendan or may folder, drag in all the needed .png files ie. walking, running, fishing etc.
+Next, if your sprite is using an existing palette, you can skip this step, otherwise now go to graphics > object_events > palettes and drag your .pal file into here. I am going to name it may3 as well, for ease of readabilty later, but you can obviously name it what you need
+
+now go into spritesheet_rules.mk and add one corresponding to each sheet you added in the folders
+$(OBJEVENTGFXDIR)/people/may3/walking.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(OBJEVENTGFXDIR)/people/may3/running.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+ok with that all done, now we get into the coding side
+next go into src > data > object_events > object_event_graphics.h and underneath brendan or may add:
+const u32 gObjectEventPic_May3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may3/walking.4bpp", "graphics/object_events/pics/people/may3/running.4bpp");
+and if you are using a custom palette, add this below it:
+const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan.gbapal"); 
+(note I am cheating here and just using brendans palette, but this will obviously be a reference to your custom palette)
+I like to run a make command here to autobuild the files
+
+next head over to
+include > constants > event_objects.h
+and add this:
+#define OBJ_EVENT_GFX_MAY3_NORMAL                238
+just above
+#define NUM_OBJ_EVENT_GFX                        239
+please note that while you are free to name MAY3 anything you want, please keep this specific format:  OBJ_EVENT_GFX_MAY3_NORMAL. It requires a scepecif syntax, as may become apparent later                
+adjust the numbers accordingly.
+if you are adding a custom palette also add
+#define OBJ_EVENT_PAL_TAG_MAY3                    0x1125
+just above 
+#define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1126
+updating the numbers at the end to correspond with placement
+
+next in 
+src\data\object_events\object_event_graphics_info_pointers.h
+add this 
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3;
+and this
+[OBJ_EVENT_GFX_MAY3_NORMAL] =              &gObjectEventGraphicsInfo_May3,
+where OBJ_EVENT_GFX_MAY3_NORMAL matches the one you created in event_objects.h
+
+next go to 
+src > event_object_movement.c
+and add     
+{gObjectEventPal_May3,                  OBJ_EVENT_PAL_TAG_MAY3},
+
+once again that was a deviation for a custom palette, now we are back on track once again
+
+next go into src > data > object_events >  object_event_pic_tables.h
+and add
+static const struct SpriteFrameImage sPicTable_May3[] = {
+    overworld_ascending_frames(gObjectEventPic_May3NormalRunning, 2, 4),
+};
+
+now go to src > data > object_events >  object_event_graphics_info.h
+and add this table
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3 = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY3,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_BrendanMayNormal,
+    .images = sPicTable_May3,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+.paletteTag will corespond to the palette your sprite uses, whether custom or standard
+.images will correspond to the sPicTable to created in object_event_pic_tables.h
+
+ok now we are going to add this info to the outfits code
+
+inside of include\constants\outfits.h
+add #define OUTFIT_MAY3 4
+right above #define OUTFIT_COUNT 5
+note the numbers on the end of both should be updated accordingly
+and then where you see 
+OUTFIT_END   
+change it to match the last outfit
+#define OUTFIT_END   OUTFIT_MAY3 
+
+Now, in outfit_tables.h, add this:
+static const u8 sText_OutfitName_May3[] = _("May the 3rd");
+static const u8 sText_OutfitDesc_May3[] = _(
+    "A basic,\nMay outfit.");
+this is where you add a name for your outfit and a description
+now go down and add this 
+        [OUTFIT_MAY3] = {
+        .isHidden = FALSE,
+        .prices = { 200, 500 },
+        #if MODERN == 1
+        .name = COMPOUND_STRING("May3"),
+        .desc = COMPOUND_STRING("A basic,\nMay outfit."),
+        #else
+        .name = sText_OutfitName_May3,
+        .desc = sText_OutfitDesc_May3,
+        #endif
+        .trainerPics = TRAINER_ID(RUBY_SAPPHIRE_BRENDAN, RUBY_SAPPHIRE_MAY),
+        .avatarGfxIds = AVATAR_GFX_ID(OUTFIT_RS_BRENDAN, MAY3),
+        .animGfxIds = ANIM_GFX_ID(BRENDAN, MAY),
+        .iconsRM = REGION_MAP_GFX(RSBrendan, RSMay),
+        .iconsFP = sFrontierPassPlayerIcons_RSBrendanMay_Gfx,
+    },
+.name and .desc will correspond with the 2 you just defined above
+inside .avatarGfxids in AVATAR_GFX_ID the brackets correspond to (Male,Female) respectively
+As you can see, I've put MAY3 in the second bracket space. This actually corresponds to OBJ_EVENT_GFX_MAY3_NORMAL which we created earlier in event_objects.h and the  AVATAR_GFX_ID function handles converting MAY3 back into each corresponding string    
+
+Note: If you decided not to create all GFX tags at once, you can optionally temporarily create a define like so:
+    #define OBJ_EVENT_GFX_MAY3_ACRO_BIKE     OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE
+    #define OBJ_EVENT_GFX_MAY3_SURFING       OBJ_EVENT_GFX_BRENDAN_SURFING
+    #define OBJ_EVENT_GFX_MAY3_UNDERWATER    OBJ_EVENT_GFX_BRENDAN_UNDERWATER
+    #define OBJ_EVENT_GFX_MAY3_FIELD_MOVE    OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE
+    #define OBJ_EVENT_GFX_MAY3_FISHING       OBJ_EVENT_GFX_BRENDAN_FISHING
+    #define OBJ_EVENT_GFX_MAY3_WATERING      OBJ_EVENT_GFX_BRENDAN_WATERING 
+which will give define any states you are missing as the default sprite.       
