@@ -15,7 +15,7 @@ So without further ado, let's begin.
 ### Step 1:
 
 Go into `graphics/object_events/pics` and create 2 new folders. 
-For this tutorial I am going to name the folders 'brendan3` and `may3`, but you can obviously name them what you want. These folders will contain 1 outfit for Brendan and 1 for May respectively.
+For this tutorial I am going to name the folders `brendan3` & `may3`, but you can obviously name them what you want. These folders will contain 1 outfit for Brendan and 1 for May respectively.
 
 
 In your new folders, drag or paste in all the needed .png files ie. walking, running, fishing etc. to make up each character.
@@ -24,7 +24,7 @@ In your new folders, drag or paste in all the needed .png files ie. walking, run
 
 If your sprites are using an existing palette, you can skip this step, otherwise go to the `graphics/object_events/palettes` folder.
 If your Male/Female sprites share a palette, drag your `outfit3.pal` here. If they don't share a palette, drag in your respective 
-'brendan3.pal` and `may3.pal`. Again name them what you want.
+`brendan3.pal` & `may3.pal`. Again name them what you want.
 
 ### Step 2:
 
@@ -129,16 +129,41 @@ const u16 gObjectEventPal_Brendan3[] = INCBIN_U16("graphics/object_events/palett
 const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/may3.gbapal");
 ```
 
+## Step 4:
+Next head over to
+`include/constants/event_objects.h` and just above:
+```C
+#define NUM_OBJ_EVENT_GFX                        262
+```
+Add this block:
+```C
+#define OBJ_EVENT_GFX_BRENDAN3_NORMAL            244
+#define OBJ_EVENT_GFX_BRENDAN3_FIELD_MOVE        245
+#define OBJ_EVENT_GFX_BRENDAN3_SURFING           246
+#define OBJ_EVENT_GFX_BRENDAN3_UNDERWATER        247
+#define OBJ_EVENT_GFX_BRENDAN3_FISHING           248
+#define OBJ_EVENT_GFX_BRENDAN3_WATERING          249
+#define OBJ_EVENT_GFX_BRENDAN3_MACH_BIKE         250
+#define OBJ_EVENT_GFX_BRENDAN3_ACRO_BIKE         251
+#define OBJ_EVENT_GFX_BRENDAN3_DECORATING        252
+
+#define OBJ_EVENT_GFX_MAY3_NORMAL                253
+#define OBJ_EVENT_GFX_MAY3_FIELD_MOVE            254
+#define OBJ_EVENT_GFX_MAY3_SURFING               255
+#define OBJ_EVENT_GFX_MAY3_UNDERWATER            256
+#define OBJ_EVENT_GFX_MAY3_FISHING               257
+#define OBJ_EVENT_GFX_MAY3_WATERING              258
+#define OBJ_EVENT_GFX_MAY3_MACH_BIKE             259
+#define OBJ_EVENT_GFX_MAY3_ACRO_BIKE             260
+#define OBJ_EVENT_GFX_MAY3_DECORATING            261              
+```
+> [!Important]
+>Ensure for the above lines that you copy the exact case & syntax. There is some later code which needs it to be able to be correctly read.
+>You can however still change the in between names: `MAY3` & `BRENDAN3` to whatever names you are using, JUST KEEP IT ALL CAPS THOUGH.
+>Also, I have previously modified this file unrelated to this tutorial, so please ensure that the numbers on the right (244 to 262) are aligned with your own numbers and ensure you leave the .`NUM_OBJ_EVENT_GFX` line last:
 
 
-next head over to
-include > constants > event_objects.h
-and add this:
-```
-#define OBJ_EVENT_GFX_MAY3_NORMAL                238
-```
-just above
-#define NUM_OBJ_EVENT_GFX                        239
+                      
 please note that while you are free to name MAY3 anything you want, please keep this specific format:  OBJ_EVENT_GFX_MAY3_NORMAL. It requires a scepecif syntax, as may become apparent later                
 adjust the numbers accordingly.
 if you are adding a custom palette also add
