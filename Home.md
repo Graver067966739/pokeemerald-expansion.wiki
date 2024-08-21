@@ -806,15 +806,11 @@ You will see some tables defined, add this one under the last one. This will def
         .iconsRM = REGION_MAP_GFX(Brendan, May),
         .iconsFP = sFrontierPassPlayerIcons_BrendanMay_Gfx,
     },
-```
-Regarding the purple "Important" tab I put at the end of Step 4. This line in the table:
-```C
-.avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3),
-```
-corresponds to that, with `BRENDAN3` & `MAY3` being the only syntax we could change from the tags we defined in `include/constants/event_objects.h`.
-I know that pretty much didn't make sense but I'm a bit sleep deprived, will clarify later.
 
-And that's pretty much it as far as adding the outfits.
+I won't explain this table as it is already commented in the script, but without going into detail, I will note that 
+the `.avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3)` line in the table above is related to the syntax I was discussing in the "Important" tab at the end of Step 4. So if you get any errors around this, ensure you have the correct syntax in those GFX tags.
+
+And that's pretty much it as far as adding the outfits. They should now show up and be wearable, provided you unlock them, which is just a matter of setting up the `UnlockOutfit(OUTFIT_3);` command.
 
 As a last small tip, if you for some reason decided only to add some of the sprites without using the base player ones as dummies; In this same file you can define tags as other tags in order to borrow from them until you do add the rest. But as I said it's way less tedious to them in bulk as I hope you can see, going back and having to add a missed table for a certain sprite would suck.
 Anyway, here's an example of temporarily redefining:
