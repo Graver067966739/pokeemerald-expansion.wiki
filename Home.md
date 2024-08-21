@@ -813,7 +813,7 @@ the `.avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3)` line in the table above is r
 
 And that's pretty much it as far as adding the outfits. They should now show up and be wearable, provided you unlock them, which is just a matter of setting up the `UnlockOutfit(OUTFIT_3);` command.
 
-As a last small tip, if you for some reason decided only to add some of the sprites without using the base player ones as dummies; In this same file you can define tags as other tags in order to borrow from them until you do add the rest. But as I said it's way less tedious to them in bulk as I hope you can see, going back and having to add a missed table for a certain sprite would suck.
+As a last small tip, if you for some reason decided only to add some of the sprites without using the base player ones as dummies; In this same file you can define tags as other tags in order to borrow from them until you do add the rest. But as I said it's way less tedious to add them in bulk as I hope you can see, going back and having to add a missed table for a certain sprite would suck.
 Anyway, here's an example of temporarily redefining:
 ex: 
 ```C
