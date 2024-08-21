@@ -766,7 +766,8 @@ Add:
 #define OUTFIT_3 4
 ```
 >Note: I previously added an outfit so your numbers might be different. Ensure they are properly ascending in your file.
-And next, where you see:
+
+Next, where you see:
 ```C 
 OUTFIT_END   
 ```
