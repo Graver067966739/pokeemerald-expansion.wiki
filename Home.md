@@ -779,19 +779,23 @@ Change the outfit on the end to the one you just added so it's:
 ### Step 9:
 Now, in `src\data\outfit_tables.h`, at the top, we define the name and description of our outfit:
 ```C
-static const u8 sText_OutfitName_3[] = _("Tedious Attire");
+static const u8 sText_OutfitName_3[] = _("Fancy Attire");
 static const u8 sText_OutfitDesc_3[] = _(
-    "An outfit that stresses\nyou out just by\nlooking at it.");
+    "A nice\noutfit.");
 ```
 
-Now go down and add this under the other tables:
+Now under:
+```C
+const struct Outfit gOutfits[OUTFIT_COUNT] = {
+```
+You will see some tables defined, add this one under the last one. This will define your outfit:
 ```C
         [OUTFIT_3] = {
         .isHidden = FALSE,
         .prices = { 200, 500 },
         #if MODERN == 1
-        .name = COMPOUND_STRING("May3"),
-        .desc = COMPOUND_STRING("A basic,\nMay outfit."),
+        .name = COMPOUND_STRING("Fancy Attire"),
+        .desc = COMPOUND_STRING("A nice,\noutfit."),
         #else
         .name = sText_OutfitName_3,
         .desc = sText_OutfitDesc_3,
@@ -803,18 +807,22 @@ Now go down and add this under the other tables:
         .iconsFP = sFrontierPassPlayerIcons_BrendanMay_Gfx,
     },
 ```
-So as for explanation, the first table in this file is commented explaining itself. The only thing I will note is do you remember that purple "Important" tab I put at the end of Step 4? Well:
+Regarding the purple "Important" tab I put at the end of Step 4. This line in the table:
 ```C
 .avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3),
 ```
 corresponds to that, with `BRENDAN3` & `MAY3` being the only syntax we could change from the tags we defined in `include/constants/event_objects.h`.
+I know that pretty much didn't make sense but I'm a bit sleep deprived, will clarify later.
 
 And that's pretty much it as far as adding the outfits.
 
 As a last small tip, if you for some reason decided only to add some of the sprites without using the base player ones as dummies; In this same file you can define tags as other tags in order to borrow from them until you do add the rest. But as I said it's way less tedious to them in bulk as I hope you can see, going back and having to add a missed table for a certain sprite would suck.
+Anyway, here's an example of temporarily redefining:
 ex: 
 ```C
     #define OBJ_EVENT_GFX_MAY3_ACRO_BIKE     OBJ_EVENT_GFX_MAY_ACRO_BIKE
 ```
-If there's something I missed, any errors, or you find a more efficient way to do this, please let me know, and I will try to improve it. I am usually around the RHH channel as Graver. 
+You can find a full list of these in the script.
+
+If there's something I missed, any errors, or you find a more efficient way to do this, please let me know, and I will try to improve it. I am usually around the Aqua Hideout Discord as Graver. 
 I am also still learning myself so I claim no authority 👍     
