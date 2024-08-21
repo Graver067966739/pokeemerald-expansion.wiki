@@ -741,7 +741,7 @@ Anyway, depending on how you have set your sprites up thus far, you will need to
 > [!TIP]
 > If you need to change any of these values, I would highly recommend pasting this code into an appropriate editor (I believe Rich Text Document is standard on Windows) and using the find and replace function with case match. This way you can edit all the values you need to in seconds. But also please ensure to still double check for errors with that method.
 
-Now onto the values, I haven't explored the depths of them yet, but I will share the ones I do know and are relevant to this tutorial:
+Now onto the values, I haven't explored the depths of them yet, but I will share the ones I do semi know and are relevant to this tutorial:
 ### .paletteTag: 
 This determines what palette your sprite uses based on tags defined in `include\constants\event_objects.h`. If you have been following the half steps for adding a custom palette, you should be able to find your tag there and apply it.
 ### .reflectionPaletteTag: 
