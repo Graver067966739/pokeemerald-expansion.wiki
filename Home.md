@@ -384,18 +384,6 @@ static const struct SpriteFrameImage sPicTable_May3FieldMove[] = {
 static const struct SpriteFrameImage sPicTable_May3Fishing[] = {
     overworld_ascending_frames(gObjectEventPic_May3Fishing, 4, 4),
 };
-
-static const struct SpriteFrameImage sPicTable_May3Decorating[] = {
-    obj_frame_tiles(gObjectEventPic_May3Decorating),
-};
-
-static const struct SpriteFrameImage sPicTable_May3FieldMove[] = {
-    overworld_ascending_frames(gObjectEventPic_May3FieldMove, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_May3Fishing[] = {
-    overworld_ascending_frames(gObjectEventPic_May3Fishing, 4, 4),
-};
 ```
 
 ## Step 7:
