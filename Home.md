@@ -205,9 +205,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3FieldMo
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Decorating;
 ```
 Somewhere near the top below Brendan (Doesn't matter too much).
-And then in:
+And then under:
 ```C
-const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX]
+const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 ```
 Add:
 ```C
