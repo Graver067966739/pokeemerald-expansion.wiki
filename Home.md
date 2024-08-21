@@ -806,6 +806,7 @@ You will see some tables defined, add this one under the last one. This will def
         .iconsRM = REGION_MAP_GFX(Brendan, May),
         .iconsFP = sFrontierPassPlayerIcons_BrendanMay_Gfx,
     },
+```
 
 I won't explain this table as it is already commented in the script, but without going into detail, I will note that 
 the `.avatarGfxIds = AVATAR_GFX_ID(BRENDAN3, MAY3)` line in the table above is related to the syntax I was discussing in the "Important" tab at the end of Step 4. So if you get any errors around this, ensure you have the correct syntax in those GFX tags.
