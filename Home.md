@@ -736,7 +736,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_May3Decorating = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 ```
-Ok so that's a lot of repetition, I know there's definitely a more efficient way but I'm not your guy (At least not yet).
+Ok so that's a lot of repetition, I know there's definitely a more efficient way but I'm not your guy (at least not yet).
 Anyway, depending on how you have set your sprites up thus far, you will need to be potentially modifying the values of these tables
 > [!TIP]
 > If you need to change any of these values, I would highly recommend pasting this code into an appropriate editor (I believe Rich Text Document is standard on Windows) and using the find and replace function with case match. This way you can edit all the values you need to in seconds. But also please ensure to still double check for errors with that method.
