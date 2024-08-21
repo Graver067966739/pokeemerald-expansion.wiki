@@ -125,7 +125,7 @@ Again, if your sprites are using an existing palette, you can skip this step, bu
 
 If your Male/Female outfits share a palette (which they probably should if possible), then add this line:
 ```C
-const u16 gObjectEventPal_outfit3[] = INCBIN_U16("graphics/object_events/palettes/outfit3.gbapal");
+const u16 gObjectEventPal_Outfit3[] = INCBIN_U16("graphics/object_events/palettes/outfit3.gbapal");
  ```
 If your sprites have their own respective palettes, add these lines:
 ```C
