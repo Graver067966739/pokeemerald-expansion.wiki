@@ -742,11 +742,11 @@ Anyway, depending on how you have set your sprites up thus far, you will need to
 > If you need to change any of these values, I would highly recommend pasting this code into an appropriate editor (I believe Rich Text Document is standard on Windows) and using the find and replace function with case match. This way you can edit all the values you need to in seconds. But also please ensure to still double check for errors with that method.
 
 Now onto the values, I haven't explored the depths of them yet, but I will share the ones I do know and are relevant to this tutorial:
-###.paletteTag: this determines what palette your sprite uses based on tags defined in `include\constants\event_objects.h`. If you have been following the half steps for adding a custom palette, you should be able to find your tag there and apply it.
-###.reflectionPaletteTag: I haven't looked into it or bothered setting it up, but it seems evidet that this will handle the palette of the player's reflections.
-###.paletteSlot: I'm not sure if Dynamic Palettes obsoleted this but I left them default just in case.
-###.tracks: the tracks you will leave in soft ground ie. footprints, bike tires etc. Would be cool for adding things like snowshoes or something similar.
-###.images: Probably the most important, these reference which sprites will be shown for each of these tables and will correspond to the `sPicTable` we created in `object_event_pic_tables.h`.
+### .paletteTag: this determines what palette your sprite uses based on tags defined in `include\constants\event_objects.h`. If you have been following the half steps for adding a custom palette, you should be able to find your tag there and apply it.
+### .reflectionPaletteTag: I haven't looked into it or bothered setting it up, but it seems evidet that this will handle the palette of the player's reflections.
+### .paletteSlot: I'm not sure if Dynamic Palettes obsoleted this but I left them default just in case.
+### .tracks: the tracks you will leave in soft ground ie. footprints, bike tires etc. Would be cool for adding things like snowshoes or something similar.
+### .images: Probably the most important, these reference which sprites will be shown for each of these tables and will correspond to the `sPicTable` we created in `object_event_pic_tables.h`.
 
 Ok that's enough of me pretending to know what I'm talking about. Now we are going to hook this info up to the outfits.
 
