@@ -134,6 +134,9 @@ const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/m
 ```
 
 ## Step 4:
+
+>Completely optional, but I like to run a `make` command here and build the `.gba` file. This autogenerates a few files based on the ones we just defined above.
+
 Next head over to
 `include/constants/event_objects.h` and just above:
 ```C
