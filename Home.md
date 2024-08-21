@@ -235,9 +235,9 @@ Same thing, somewhere near the top below Brendan, doesn't really matter too much
 
 ## Step 5.5:
 Another step for custom palettes. If you don't need you can skip :)
-Next go to `src/event_object_movement.c` and in:
+Next go to `src/event_object_movement.c` and under:
 ```C
-static const struct SpritePalette sObjectEventSpritePalettes[]
+static const struct SpritePalette sObjectEventSpritePalettes[] = {
 ```
 Add either:
 ```C
