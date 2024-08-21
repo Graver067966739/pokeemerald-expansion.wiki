@@ -107,7 +107,6 @@ const u32 gObjectEventPic_Brendan3AcroBike[] = INCBIN_U32("graphics/object_event
 const u32 gObjectEventPic_Brendan3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/fishing.4bpp");
 const u32 gObjectEventPic_Brendan3Watering[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/watering.4bpp");
 const u32 gObjectEventPic_Brendan3Decorating[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/decorating.4bpp");
-const u16 gObjectEventPal_Brendan3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
 ```
 And then add these lines below May:
 ```C
@@ -120,7 +119,6 @@ const u32 gObjectEventPic_May3AcroBike[] = INCBIN_U32("graphics/object_events/pi
 const u32 gObjectEventPic_May3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/may3/fishing.4bpp");
 const u32 gObjectEventPic_May3Watering[] = INCBIN_U32("graphics/object_events/pics/people/may3/watering.4bpp");
 const u32 gObjectEventPic_May3Decorating[] = INCBIN_U32("graphics/object_events/pics/people/may3/decorating.4bpp");
-const u16 gObjectEventPal_May3[] = INCBIN_U16("graphics/object_events/palettes/brendan3.gbapal");
 ```
 ## Step 3.5:
 Again, if your sprites are using an existing palette, you can skip this step, but if not then below the lines you just added, add one of these options:
