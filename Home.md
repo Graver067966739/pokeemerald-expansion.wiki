@@ -18,7 +18,7 @@ So without further ado, let's begin.
 ## Adding the graphics
 ### Step 1:
 
-Go into `graphics/object_events/pics` and create 2 new folders. 
+Go into `graphics/object_events/pics/people` and create 2 new folders. 
 For this tutorial I am going to name the folders `brendan3` & `may3`, but you can obviously name them what you want. These folders will contain 1 outfit for Brendan and 1 for May respectively.
 
 
