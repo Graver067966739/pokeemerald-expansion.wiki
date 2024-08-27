@@ -101,7 +101,7 @@ Next go into `src/data/object_events/object_event_graphics.h` and add these line
 const u32 gObjectEventPic_Brendan3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/walking.4bpp", "graphics/object_events/pics/people/brendan3/running.4bpp");
 const u32 gObjectEventPic_Brendan3FieldMove[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/field_move.4bpp");
 const u32 gObjectEventPic_Brendan3Surfing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/surfing.4bpp");
-const u32 gObjectEventPic_Brendan3Underwater[] = INCBIN_U32("graphics/object_events/pics/people/brendan/underwater.4bpp");
+const u32 gObjectEventPic_Brendan3Underwater[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/underwater.4bpp");
 const u32 gObjectEventPic_Brendan3MachBike[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/mach_bike.4bpp");
 const u32 gObjectEventPic_Brendan3AcroBike[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/acro_bike.4bpp");
 const u32 gObjectEventPic_Brendan3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/brendan3/fishing.4bpp");
@@ -113,7 +113,7 @@ And then add these lines below May:
 const u32 gObjectEventPic_May3NormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may3/walking.4bpp", "graphics/object_events/pics/people/may3/running.4bpp");
 const u32 gObjectEventPic_May3FieldMove[] = INCBIN_U32("graphics/object_events/pics/people/may3/field_move.4bpp");
 const u32 gObjectEventPic_May3Surfing[] = INCBIN_U32("graphics/object_events/pics/people/may3/surfing.4bpp");
-const u32 gObjectEventPic_May3Underwater[] = INCBIN_U32("graphics/object_events/pics/people/brendan/underwater.4bpp");
+const u32 gObjectEventPic_May3Underwater[] = INCBIN_U32("graphics/object_events/pics/people/may3/underwater.4bpp");
 const u32 gObjectEventPic_May3MachBike[] = INCBIN_U32("graphics/object_events/pics/people/may3/mach_bike.4bpp");
 const u32 gObjectEventPic_May3AcroBike[] = INCBIN_U32("graphics/object_events/pics/people/may3/acro_bike.4bpp");
 const u32 gObjectEventPic_May3Fishing[] = INCBIN_U32("graphics/object_events/pics/people/may3/fishing.4bpp");
